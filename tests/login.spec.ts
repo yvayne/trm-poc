@@ -5,8 +5,8 @@ import { DashboardPage } from "../pages/dashboardPage";
 
 test.describe("UI Smoke Tests", { tag: "@smokeUI" }, () => {
   const url = "https://trm-staging1.topstep.com/login";
-  const username = "yvayne+apiuser02@topstep.com";
-  const password = "Test@123";
+  const username = "";
+  const password = "";
 
   test.beforeAll(async () => {});
 
