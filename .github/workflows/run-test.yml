@@ -1,0 +1,58 @@
+name: Run Automate Tests
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: "Tag of tests to be executed"
+                required: false
+                default: ""
+            env:
+                description: "Environment (qa, staging, prod)"
+                required: false
+                default: "staging"
+
+jobs:
+    run-automation-tests:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout código
+              uses: actions/checkout@v4
+
+            - name: Configurar Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Install Playwright browsers
+              run: npx playwright install --with-deps
+
+            - name: Run tests
+              run: |
+                  echo "Running tests in environment: ${{ github.event.inputs.env }}"
+
+                  # Base command
+                  CMD="npx playwright test"
+
+                  # If a tag was specified, add it to the command
+                  if [[ -n "${{ github.event.inputs.tag }}" ]]; then
+                    echo "Filtering by tag: ${{ github.event.inputs.tag }}"
+                    CMD+=" --grep '${{ github.event.inputs.tag }}\b'"
+                  fi
+
+                  # Environment variable (if your code uses it)
+                  export ENV=${{ github.event.inputs.env }}
+
+                  # Run the tests
+                  eval $CMD
+
+            - name: Upload report (optional)
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: test-report
+                  path: playwright-report
