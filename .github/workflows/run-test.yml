@@ -99,7 +99,7 @@ jobs:
                   <h1>🎭 Playwright Test Reports</h1>
                   <div class="report-info">
                       <h3>Información del Reporte</h3>
-                      <p><strong>Fecha de Ejecución:</strong> $(date)</p>
+                      <p><strong>Fecha de Ejecución:</strong> ${{ github.event.inputs.date }}</p>
                       <p><strong>Branch:</strong> ${{ github.ref_name }}</p>
                       <p><strong>Commit:</strong> ${{ github.sha }}</p>
                       <p><strong>Ambiente:</strong> ${{ github.event.inputs.env || 'staging' }}</p>
